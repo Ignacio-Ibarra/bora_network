@@ -1,0 +1,37 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "bora-network"
+version = "0.1.0"
+description = "Red de sociedades y personas a partir de los avisos del Boletín Oficial (BORA)."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "bora-historia",
+]
+
+[project.optional-dependencies]
+networkx = ["networkx"]
+
+[project.scripts]
+bora-network = "bora_network.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/bora_network"]
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[tool.uv.sources]
+bora-historia = { git = "https://github.com/Ignacio-Ibarra/bora_historia" }
+
+[dependency-groups]
+dev = [
+    "pytest",
+    "pytest-cov",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
